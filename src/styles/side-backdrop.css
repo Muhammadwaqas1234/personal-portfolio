@@ -1,0 +1,133 @@
+/* ===== Site-wide 3D gutter pieces: gold wireframe + smoked glass, forest accents ===== */
+.side-backdrop {
+  --g: #f0c384;               /* gold */
+  --gl: rgba(240, 195, 132, 0.55);
+  --gs: rgba(240, 195, 132, 0.22);
+  --f: #4f9d70;               /* forest */
+  --fd: #133d28;
+  --glass: linear-gradient(150deg, rgba(240, 195, 132, 0.10), rgba(13, 11, 9, 0.55) 55%, rgba(19, 61, 40, 0.18));
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.sb-side {
+  position: absolute; top: 0; bottom: 0;
+  width: calc((100vw - 1180px) / 2);
+  display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
+  padding: 120px 0 60px; opacity: 0.72;
+}
+.sb-left { left: 0; } .sb-right { right: 0; }
+.sb-right { padding-top: 180px; padding-bottom: 120px; }
+
+/* gutter must hold a 96px piece with breathing room */
+@media (max-width: 1420px) { .sb-side { display: none; } }
+
+.s3 { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.s3-stage { position: relative; width: 84px; height: 84px; perspective: 600px; perspective-origin: 50% 30%; }
+.s3-spin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.s3-spin i, .s3-spin b { position: absolute; display: block; }
+.s3-shadow { position: absolute; left: 50%; bottom: -10px; width: 58px; height: 8px; margin-left: -29px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
+
+.s3-label { display: flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  font: 400 9px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.s3-idx { color: var(--f); }
+.s3-name { color: var(--g); }
+.s3-tag { color: rgba(240, 195, 132, 0.45); }
+.s3-tag::before { content: "/"; margin-right: 6px; color: rgba(240, 195, 132, 0.25); }
+
+/* shared slow motions */
+@keyframes sway { from { transform: rotateX(var(--rx, 16deg)) rotateY(calc(var(--ry, 28deg) * -1)); }
+                  to   { transform: rotateX(var(--rx, 16deg)) rotateY(var(--ry, 28deg)); } }
+@keyframes turn { from { transform: rotateX(var(--rx, -14deg)) rotateY(0deg); }
+                  to   { transform: rotateX(var(--rx, -14deg)) rotateY(360deg); } }
+
+/* 01 Saino: glass voice orb inside gyroscope rings */
+.saino-spin { --rx: -16deg; animation: turn 20s linear infinite; }
+.s3-saino .orb { left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff1d8 0, var(--g) 22%, #8a6232 60%, #2a1c0e 100%);
+  box-shadow: inset -3px -4px 8px rgba(0, 0, 0, 0.5), 0 0 18px rgba(240, 195, 132, 0.25); }
+.s3-saino .ring { inset: 4px; border-radius: 50%; border: 1px solid var(--gl); }
+.s3-saino .ring.a { transform: rotateX(90deg); }
+.s3-saino .ring.b { transform: rotateY(60deg); border-color: rgba(79, 157, 112, 0.7); }
+.s3-saino .ring.c { transform: rotateY(-60deg); }
+
+/* 02 Neo: glass photo stack, top card culls away */
+.neo-spin { --rx: 20deg; --ry: 26deg; animation: sway 14s var(--ease) infinite alternate; }
+.s3-neo .photo { left: 50%; top: 50%; width: 54px; height: 40px; margin: -20px -27px; border-radius: 4px;
+  background: var(--glass); border: 1px solid var(--gs);
+  transform: translateZ(calc(var(--n) * -12px - 12px)) translateY(calc(var(--n) * 3px)); }
+.s3-neo .photo::before { content: ""; position: absolute; inset: 7px 7px 7px; border-radius: 2px;
+  background: linear-gradient(140deg, transparent 52%, rgba(240, 195, 132, 0.28) 53% 70%, transparent 71%); }
+.s3-neo .photo.top { border-color: var(--gl); transform: translateZ(0); animation: cull 10s var(--ease) infinite; }
+.s3-neo .photo.top b { right: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--fd); border: 1px solid var(--f); }
+@keyframes cull {
+  0%, 60% { transform: translateZ(0) translateX(0) rotateZ(0); opacity: 1; }
+  78% { transform: translateZ(26px) translateX(34px) rotateZ(12deg); opacity: 0; }
+  80% { transform: translateZ(-40px); opacity: 0; }
+  100% { transform: translateZ(0); opacity: 1; }
+}
+
+/* 03 SCAI: layered PDF pages with retrieval scan */
+.scai-spin { --rx: 18deg; --ry: 32deg; animation: sway 16s var(--ease) infinite alternate; }
+.s3-scai .page { left: 50%; top: 50%; width: 46px; height: 60px; margin: -30px -23px; border-radius: 3px;
+  background: var(--glass); border: 1px solid var(--gs); padding: 11px 8px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 6px;
+  transform: translateZ(calc(var(--n) * -14px)) translateX(calc(var(--n) * 6px)); }
+.s3-scai .page:first-child { border-color: var(--gl); }
+.s3-scai .page b { position: static; height: 2px; border-radius: 1px; background: rgba(240, 195, 132, 0.3); }
+.s3-scai .page b:nth-child(even) { width: 70%; }
+.s3-scai .page b.hit { background: var(--f); }
+.s3-scai .scan { left: 19px; right: 19px; top: 12px; height: 1px; background: linear-gradient(90deg, transparent, var(--f), transparent);
+  animation: scan 8s var(--ease) infinite alternate; }
+@keyframes scan { from { transform: translateZ(3px) translateY(0); } to { transform: translateZ(3px) translateY(58px); } }
+
+/* 04 Copilot: mic on a ringed base, two sound pulses */
+.copilot-spin { --rx: -12deg; --ry: 30deg; animation: sway 18s var(--ease) infinite alternate; }
+.s3-copilot .base { left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%;
+  border: 1px dashed var(--gs); transform: rotateX(78deg) translateZ(-26px); }
+.s3-copilot .wave { left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%;
+  border: 1px solid rgba(79, 157, 112, 0.8); opacity: 0;
+  animation: wave 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; animation-delay: calc(var(--n) * -3s); }
+@keyframes wave { 0% { transform: rotateX(78deg) translateZ(-26px) scale(0.5); opacity: 0; }
+                  20% { opacity: 0.9; }
+                  100% { transform: rotateX(78deg) translateZ(-26px) scale(1.9); opacity: 0; } }
+.s3-copilot .mic { left: 50%; top: 50%; width: 16px; height: 30px; margin: -22px -8px; border-radius: 8px;
+  background: linear-gradient(90deg, #6e4c24, var(--g) 45%, #fff1d8 55%, #9a6d36); box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.4); }
+.s3-copilot .mic::after { content: ""; position: absolute; left: 50%; top: 28px; width: 1px; height: 14px; background: var(--gl); }
+
+/* 05 Clodio: hexagonal glass prism with orbiting platform nodes */
+.clodio-spin { --rx: -18deg; animation: turn 24s linear infinite; }
+.s3-clodio .side { left: 50%; top: 50%; width: 22px; height: 46px; margin: -23px -11px;
+  border: 1px solid var(--gs); background: rgba(240, 195, 132, 0.04);
+  transform: rotateY(calc(var(--n) * 60deg)) translateZ(19px); }
+.s3-clodio .side:nth-child(3n) { border-color: rgba(79, 157, 112, 0.6); background: rgba(19, 61, 40, 0.25); }
+.s3-clodio .node { left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--g);
+  transform: rotateY(calc(var(--n) * 120deg)) translateZ(38px) translateY(calc((var(--n) - 1) * 14px)); }
+.s3-clodio .node:nth-of-type(2) { background: var(--f); }
+
+/* 06 Numo: tilted activity rings */
+.numo-spin { --rx: 52deg; --ry: 18deg; animation: sway 16s var(--ease) infinite alternate; }
+.s3-numo .arc { left: 50%; top: 50%; border-radius: 50%; border: 3px solid transparent; }
+.s3-numo .a1 { width: 80px; height: 80px; margin: -40px; border-color: var(--gs); border-top-color: var(--g); border-right-color: var(--g); animation: ringZ 20s linear infinite; }
+.s3-numo .a2 { width: 58px; height: 58px; margin: -29px; border-color: rgba(79, 157, 112, 0.2); border-top-color: var(--f); border-left-color: var(--f); transform: translateZ(8px); animation: ringZ 14s linear infinite reverse; }
+.s3-numo .a3 { width: 36px; height: 36px; margin: -18px; border-color: var(--gs); border-bottom-color: #ffdcaa; transform: translateZ(16px); }
+.s3-numo .core { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--f); transform: translateZ(16px); }
+@keyframes ringZ { from { transform: rotateZ(0); } to { transform: rotateZ(360deg); } }
+.s3-numo .a2 { animation-name: ringZ2; }
+@keyframes ringZ2 { from { transform: translateZ(8px) rotateZ(0); } to { transform: translateZ(8px) rotateZ(360deg); } }
+
+/* 07 Haskh: Urdu document with OCR beam */
+.haskh-spin { --rx: 10deg; --ry: 34deg; animation: sway 15s var(--ease) infinite alternate; }
+.s3-haskh .doc { left: 50%; top: 50%; width: 56px; height: 72px; margin: -36px -28px; border-radius: 4px; box-sizing: border-box;
+  background: var(--glass); border: 1px solid var(--gl); padding: 9px 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; overflow: hidden; }
+.s3-haskh .ur { font: 500 13px/1.2 'Noto Nastaliq Urdu', serif; color: var(--g); direction: rtl; }
+.s3-haskh .doc b { position: static; height: 2px; border-radius: 1px; background: rgba(79, 157, 112, 0.6); width: calc(88% - var(--n) * 13%); }
+.s3-haskh .beam { left: 0; right: 0; top: 0; height: 12px; background: linear-gradient(transparent, rgba(79, 157, 112, 0.28));
+  border-bottom: 1px solid rgba(79, 157, 112, 0.8); animation: beam 7s var(--ease) infinite alternate; }
+@keyframes beam { from { transform: translateY(-6px); } to { transform: translateY(62px); } }
+
+main, footer.footer { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .side-backdrop *, .side-backdrop *::before, .side-backdrop *::after { animation: none !important; }
+}

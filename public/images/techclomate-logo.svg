@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <rect width="96" height="96" rx="22" fill="#1e2a36"/>
+  <!-- Left bracket ‹ (teal) -->
+  <polyline points="42,26 22,48 42,70" stroke="#299ca8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right bracket › (red) -->
+  <polyline points="54,26 74,48 54,70" stroke="#d92626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brand dot -->
+  <circle cx="48" cy="48" r="4.5" fill="#299ca8"/>
+</svg>

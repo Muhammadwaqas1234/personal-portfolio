@@ -6,3 +6,13 @@ dist-ssr
 .vite
 npm-debug.log*
 yarn-error.log*
+
+# Private local notes
+AUDIT.md
+DESIGN-REFERENCE.md
+color-options.png
+COLOR-PLAN.md
+cover-options/
+AUDIT-2.md
+AUDIT-A11Y-PERF.md
+AUDIT-VISUAL.md

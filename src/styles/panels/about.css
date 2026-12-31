@@ -1,0 +1,60 @@
+/* ===== About panel ===== */
+.panels > .about-panel { padding: 22px 28px 22px 22px; }
+.about-panel {
+  display: grid; grid-template-columns: 190px minmax(0, 1.55fr) minmax(0, 0.9fr) minmax(0, 0.95fr);
+  gap: 24px; align-items: center;
+}
+
+/* Photo: cut-out on a warm lit backdrop */
+.about-photo {
+  position: relative; margin: 0; height: 226px; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--gold-line); box-shadow: 0 0 30px #f0a84c22, inset 0 0 40px #f0a84c14;
+  background: radial-gradient(120% 80% at 50% 20%, #4a2d10, #160f08 65%);
+}
+.about-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, #0b0806 92%); }
+.about-photo img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 100%; width: auto; max-width: none; filter: drop-shadow(0 0 12px #f0a84c33); }
+.about-photo figcaption {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1;
+  font-size: 11px; color: var(--text); text-align: center;
+  padding: 5px 8px; border-radius: 20px; background: #0d0a07d9; border: 1px solid var(--gold-line);
+}
+.about-photo figcaption i { color: var(--gold); margin-right: 4px; }
+
+/* Bio */
+.about-eyebrow { display: block; font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.about-body h2.panel-title { margin: 0 0 6px; }
+.about-lead { font-size: 15px; color: var(--text); margin: 0 0 6px; }
+.about-lead strong { color: var(--gold); font-weight: 600; }
+.about-text { font-size: 12.8px; line-height: 1.6; color: var(--text-dim); margin: 0 0 12px; }
+.about-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; margin: 0 0 14px; }
+.about-facts div { padding: 0 12px; border-left: 1px solid var(--gold-line); }
+.about-facts div:first-child { padding-left: 0; border-left: 0; }
+.about-facts dt { font: 500 9.5px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+.about-facts dd { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.about-actions { display: flex; gap: 10px; }
+.panel-btn.about-btn-solid { background: var(--gold); color: #160f07; border-color: var(--gold); }
+.panel-btn.about-btn-solid:hover { background: #ffd59a; }
+
+/* Focus list */
+.about-focus { list-style: none; margin: 0; padding: 2px 0 2px 20px; border-left: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 12px; }
+.about-focus li { display: flex; align-items: center; gap: 12px; }
+.about-focus b { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); transition: color 0.2s; }
+.about-focus small { display: block; white-space: nowrap; font-size: 11px; color: var(--text-soft); }
+.about-focus li:hover b { color: var(--gold); }
+.about-ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 1px solid var(--gold-line); border-radius: 9px; color: var(--gold); font-size: 14px; background: #f0c3840f; }
+
+/* Code card */
+.about-code { border: 1px solid #f0c38440; border-radius: 14px; background: #0d0a07e6; overflow: hidden; box-shadow: 0 10px 30px #0008; }
+.code-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #f0c38426; background: #14100c; }
+.code-bar i { width: 8px; height: 8px; border-radius: 50%; background: #f0c38455; }
+.code-bar i:first-child { background: #e0705a99; }
+.code-bar span { margin-left: 8px; font: 11px var(--font-mono); color: var(--text-soft); }
+.about-code pre { margin: 0; padding: 12px 14px; font: 11.5px/1.65 var(--font-mono); color: #d8ccb9; white-space: pre; overflow: hidden; }
+.about-code .k { color: #e0a96d; }
+.about-code .v { color: var(--text); font-weight: 600; }
+.about-code .s { color: var(--gold); }
+.about-code .b { color: #8fd3a8; }
+.code-status { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-top: 1px solid #f0c38426; font: 10.5px var(--font-mono); color: var(--text-soft); }
+.code-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: about-pulse 2s ease-in-out infinite; }
+@keyframes about-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .code-status .dot { animation: none; } }

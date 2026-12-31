@@ -2,57 +2,142 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/jpeg" href="/personal-portfolio/images/waqas.jpg" />
-  <meta name="theme-color" content="#ffffff" />
+  <!-- Desktop canvas on every device: phones/tablets get the full 1180px layout scaled to fit (pinch-zoom stays on). -->
+  <meta name="viewport" content="width=1180, user-scalable=yes, maximum-scale=5" />
+  <script>
+    (function () {
+      var vp = document.querySelector('meta[name="viewport"]');
+      function fit() {
+        var w = window.screen ? window.screen.width : 1180, h = window.screen ? window.screen.height : 1180;
+        var landscape = window.matchMedia('(orientation: landscape)').matches;
+        var sw = landscape ? Math.max(w, h) : Math.min(w, h);
+        var scale = Math.min(1, sw / 1180);
+        vp.setAttribute('content', 'width=1180, initial-scale=' + scale + ', user-scalable=yes, maximum-scale=5');
+      }
+      fit();
+      window.addEventListener('orientationchange', function () { setTimeout(fit, 150); });
+    })();
+  </script>
+
+  <!-- ===== Icons & app ===== -->
+  <link rel="icon" href="/personal-portfolio/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/personal-portfolio/images/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/personal-portfolio/images/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="144x144" href="/personal-portfolio/images/icon-144.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/personal-portfolio/images/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/personal-portfolio/images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/personal-portfolio/images/icon-180.png" />
+  <link rel="manifest" href="/personal-portfolio/site.webmanifest" />
+  <meta name="theme-color" content="#090705" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="application-name" content="Muhammad Waqas" />
+  <meta name="apple-mobile-web-app-title" content="M. Waqas" />
 
   <!-- ===== Primary SEO ===== -->
-  <title>Muhammad Waqas | AI Engineer — Agentic AI, RAG & Multi-Agent Systems</title>
-  <meta name="description" content="Muhammad Waqas — AI Engineer specializing in Agentic AI, Retrieval-Augmented Generation (RAG), and Multi-Agent Systems. Building production-grade AI pipelines with LangChain, FAISS, FastAPI and Python." />
-  <meta name="keywords" content="Muhammad Waqas, AI Engineer, Agentic AI, RAG, Retrieval-Augmented Generation, Multi-Agent Systems, LangChain, FAISS, FastAPI, Machine Learning, Pakistan AI Engineer" />
+  <title>Muhammad Waqas | Applied AI Engineer — Agentic AI, AI Agents & Voice AI</title>
+  <meta name="description" content="Muhammad Waqas is an Applied AI Engineer at Techclomate building multi-agent AI automation, AI agents, voice agents and agentic RAG — MCP, LLM fine-tuning and GCP." />
   <meta name="author" content="Muhammad Waqas" />
-  <meta name="robots" content="index, follow" />
+  <!-- Google Search Console ownership (keep — removing it un-verifies the site) -->
+  <meta name="google-site-verification" content="s9QrrziWNraGYogHpurZ0C-8rzLiorZjHA1qvS9JV-8" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="alternate" type="text/plain" href="https://muhammadwaqas1234.github.io/personal-portfolio/llms.txt" title="LLM summary" />
   <link rel="canonical" href="https://muhammadwaqas1234.github.io/personal-portfolio/" />
 
-  <!-- ===== Open Graph (LinkedIn / Facebook) ===== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Muhammad Waqas | AI Engineer — Agentic AI & RAG" />
-  <meta property="og:description" content="AI Engineer building Agentic AI, RAG, and Multi-Agent systems. Production-grade AI pipelines with LangChain, FAISS, and FastAPI." />
+  <!-- ===== Open Graph (LinkedIn / Facebook / WhatsApp) ===== -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Muhammad Waqas — Applied AI Engineer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Muhammad Waqas | Applied AI Engineer — Agentic AI, AI Agents & Voice AI" />
+  <meta property="og:description" content="Applied AI Engineer building production multi-agent systems, AI agents and voice agents — MCP, fine-tuning, AI cost optimization and GCP deployment." />
   <meta property="og:url" content="https://muhammadwaqas1234.github.io/personal-portfolio/" />
-  <meta property="og:image" content="https://muhammadwaqas1234.github.io/personal-portfolio/images/waqas.jpg" />
+  <meta property="og:image" content="https://muhammadwaqas1234.github.io/personal-portfolio/images/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Muhammad Waqas — Applied AI Engineer: multi-agent AI automation, AI agents, voice agents" />
+  <meta property="profile:first_name" content="Muhammad" />
+  <meta property="profile:last_name" content="Waqas" />
 
-  <!-- ===== Twitter ===== -->
+  <!-- ===== Twitter / X ===== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Muhammad Waqas | AI Engineer" />
-  <meta name="twitter:description" content="AI Engineer — Agentic AI, RAG & Multi-Agent Systems." />
-  <meta name="twitter:image" content="https://muhammadwaqas1234.github.io/personal-portfolio/images/waqas.jpg" />
+  <meta name="twitter:title" content="Muhammad Waqas | Applied AI Engineer" />
+  <meta name="twitter:description" content="Multi-Agent Systems · AI Agents · Voice Agents · MCP · Fine-Tuning · GCP" />
+  <meta name="twitter:image" content="https://muhammadwaqas1234.github.io/personal-portfolio/images/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Muhammad Waqas — AI Engineer" />
 
   <!-- ===== Structured data (Google rich results) ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Muhammad Waqas",
-    "jobTitle": "AI Engineer",
-    "email": "raiwaqasabid@gmail.com",
-    "url": "https://muhammadwaqas1234.github.io/personal-portfolio/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "Pakistan" },
-    "alumniOf": "Air University, Islamabad",
-    "knowsAbout": ["Agentic AI", "Retrieval-Augmented Generation", "Multi-Agent Systems", "LangChain", "FAISS", "FastAPI", "Machine Learning"],
-    "sameAs": [
-      "https://github.com/Muhammadwaqas1234",
-      "https://www.linkedin.com/in/muhammad-waqas-111a68212"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://muhammadwaqas1234.github.io/personal-portfolio/#person",
+        "name": "Muhammad Waqas",
+        "jobTitle": "Applied AI Engineer",
+        "alternateName": "Rai Vikii",
+        "description": "Applied AI Engineer specializing in Agentic AI, Retrieval-Augmented Generation, multi-agent systems and real-time Voice AI.",
+        "image": "https://muhammadwaqas1234.github.io/personal-portfolio/images/og-image.jpg",
+        "email": "mailto:raiwaqasabid@gmail.com",
+        "url": "https://muhammadwaqas1234.github.io/personal-portfolio/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
+        "worksFor": { "@type": "Organization", "name": "Techclomate" },
+        "hasOccupation": { "@type": "Occupation", "name": "Applied AI Engineer", "description": "Production multi-agent AI automation systems at Techclomate since March 2025." },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Air University, Islamabad" },
+        "knowsAbout": ["Applied AI", "AI Automation Engineering", "LLMOps", "Agentic AI", "AI Agents", "Voice Agents", "AI Automation", "Model Context Protocol (MCP)", "LLM Fine-Tuning", "CUDA", "Google Cloud Platform", "AI Cost Optimization", "Retrieval-Augmented Generation", "Multi-Agent Systems", "Voice AI", "LangChain", "FAISS", "FastAPI", "LiveKit", "Deep Reinforcement Learning", "Machine Learning"],
+        "sameAs": [
+          "https://github.com/Muhammadwaqas1234",
+          "https://www.linkedin.com/in/muhammad-waqas-111a68212",
+          "https://www.instagram.com/rai_waqas_1/"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://muhammadwaqas1234.github.io/personal-portfolio/#profile",
+        "url": "https://muhammadwaqas1234.github.io/personal-portfolio/",
+        "name": "Muhammad Waqas — Applied AI Engineer",
+        "dateModified": "2026-12-31",
+        "mainEntity": { "@id": "https://muhammadwaqas1234.github.io/personal-portfolio/#person" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "AI projects by Muhammad Waqas",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/saino/" },
+          { "@type": "ListItem", "position": 2, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/copilot/" },
+          { "@type": "ListItem", "position": 3, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/neo/" },
+          { "@type": "ListItem", "position": 4, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/clodio/" },
+          { "@type": "ListItem", "position": 5, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/numo/" },
+          { "@type": "ListItem", "position": 6, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/scai/" },
+          { "@type": "ListItem", "position": 7, "url": "https://muhammadwaqas1234.github.io/personal-portfolio/projects/haskh/" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://muhammadwaqas1234.github.io/personal-portfolio/#website",
+        "url": "https://muhammadwaqas1234.github.io/personal-portfolio/",
+        "name": "Muhammad Waqas — Applied AI Engineer",
+        "alternateName": ["Rai Vikii", "Vikii"],
+        "inLanguage": "en",
+        "author": { "@id": "https://muhammadwaqas1234.github.io/personal-portfolio/#person" }
+      }
     ]
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <h1>Muhammad Waqas — Applied AI Engineer</h1>
+    <p>Applied AI Engineer at Techclomate (Islamabad) building production multi-agent AI automation, AI agents, voice agents, agentic RAG, MCP integrations and fine-tuned open-source LLMs deployed on GCP.</p>
+    <h2>Projects</h2><ul><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/saino/">Saino</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/copilot/">Copilot</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/neo/">Neo</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/clodio/">Clodio</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/numo/">Numo</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/scai/">Scai</a></li><li><a href="https://muhammadwaqas1234.github.io/personal-portfolio/projects/haskh/">Haskh</a></li></ul>
+    <p>Contact: raiwaqasabid@gmail.com</p>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
