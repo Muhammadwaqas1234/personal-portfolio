@@ -25,7 +25,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <p className="footer-copy">© {Math.max(new Date().getFullYear(), 2027)} {profile.name} · {profile.role}</p>
+      <p className="footer-copy">© {Math.max(new Date().getFullYear(), 2027)} {profile.name} · {profile.role} · <a href={`${import.meta.env.BASE_URL}blog/`} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Blog</a></p>
     </footer>
   )
 }

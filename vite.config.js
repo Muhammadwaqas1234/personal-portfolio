@@ -14,9 +14,9 @@ function seoPagesInDev() {
     configureServer(server) {
       const gen = () => { try { execFileSync(process.execPath, ['scripts/seo-pages.mjs'], { stdio: 'ignore' }) } catch {} }
       gen()
-      server.watcher.on('change', (f) => { if (/data[\\/](content|case-studies)\.js$|seo-pages\.mjs$/.test(f)) gen() })
+      server.watcher.on('change', (f) => { if (/data[\\/](content|case-studies|articles)\.js$|seo-pages\.mjs$/.test(f)) gen() })
       server.middlewares.use((req, res, next) => {
-        const m = req.url.split('?')[0].match(/^\/personal-portfolio\/((projects\/[\w-]+|about)\/?(index\.html)?|llms\.txt|sitemap\.xml|case-fx\.css)$/)
+        const m = req.url.split('?')[0].match(/^\/personal-portfolio\/((projects\/[\w-]+|blog(\/[\w-]+)?|about)\/?(index\.html)?|llms\.txt|sitemap\.xml|case-fx\.css)$/)
         if (!m) return next()
         let rel = m[1]
         if (!extname(rel)) rel = rel.replace(/\/?$/, '/index.html')

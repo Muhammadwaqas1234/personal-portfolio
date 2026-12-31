@@ -1,149 +1,160 @@
 <div align="center">
 
-# Muhammad Waqas — AI Engineer Portfolio
+# Muhammad Waqas — Applied AI Engineer
 
-**A fast, modern, single-page portfolio built with React and Vite.**
+**Portfolio of an Applied AI Engineer building production multi-agent AI automation, AI agents and voice agents.**
 
-*Dark glassmorphism design · scroll-reveal animations · animated stat counters · full SEO*
+*Dark & gold design · animated project scenes · static case studies · SEO, AEO & GEO ready*
 
 <br>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-muhammadwaqas1234.github.io-00B4D8?style=for-the-badge&logo=githubpages&logoColor=white)](https://muhammadwaqas1234.github.io/personal-portfolio/)
+[![Live Site](https://img.shields.io/badge/Live_Site-muhammadwaqas1234.github.io-f0c384?style=for-the-badge&logo=githubpages&logoColor=black)](https://muhammadwaqas1234.github.io/personal-portfolio/)
 
 ![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite_5-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
+![CSS](https://img.shields.io/badge/Plain_CSS-264de4?style=flat-square&logo=css3&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/Deployed_on-GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 
 </div>
 
 ---
 
-## Overview
+## About me
 
-This is the source code for my personal portfolio — a single-page application showcasing my work as an AI Engineer specializing in **Agentic AI**, **RAG systems**, and **production ML services**. The site is intentionally lightweight: no WebGL, no heavy UI framework — just React, a single design-system stylesheet, and subtle motion design for a polished, fast experience on any device.
+I'm **Muhammad Waqas** (Rai Vikii), an Applied AI Engineer at **Techclomate** in Islamabad, Pakistan, since March 2025. Every system I ship is a production multi-agent AI automation system: voice and chat agents, agentic RAG, MCP integrations, fine-tuned open-source models on CUDA, AI cost optimisation and deployment on Google Cloud.
 
-**Live site:** [muhammadwaqas1234.github.io/personal-portfolio](https://muhammadwaqas1234.github.io/personal-portfolio/)
-
----
-
-## Features
-
-- **Hero section** with rotating role titles powered by Typed.js
-- **Animated stat counters** that count up when scrolled into view
-- **Scroll-reveal animations** throughout, built with Framer Motion
-- **Skills grid** — six capability cards covering Agentic AI, RAG, LLMs, backend, computer vision, and realtime voice AI
-- **Featured projects** — production systems with badges, descriptions, and tech tags
-- **Certifications gallery** with verify links
-- **Contact section** — email, WhatsApp, LinkedIn, and GitHub
-- **Single-file content management** — every word on the site lives in one data file
-- **Full SEO** — meta tags, Open Graph / Twitter cards, JSON-LD structured data, sitemap, and robots.txt
-- **Zero-config deployment** — pushes to `main` automatically build and publish via GitHub Actions
+**Live site:** [muhammadwaqas1234.github.io/personal-portfolio](https://muhammadwaqas1234.github.io/personal-portfolio/) · **About & FAQ:** [/about/](https://muhammadwaqas1234.github.io/personal-portfolio/about/)
 
 ---
 
-## Tech Stack
+## Featured projects
+
+Each project has an animated cover on the homepage and its own case study page.
+
+| Project | What it does | Case study |
+| :--- | :--- | :--- |
+| **Saino** | AI receptionist: one agent brain for calls and chat. Books, cancels and reschedules, messages the owner, adapts to the caller's mood | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/saino/) |
+| **Copilot** | Voice control for a garage CRM: job cards, vehicles and schedules by speaking | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/copilot/) |
+| **Neo** | Agentic photo culling and editing inside a photography CRM | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/neo/) |
+| **Clodio** | MCP connects the app to Claude and Codex to run social media; learns from every correction | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/clodio/) |
+| **Numo** | Diet, fitness and health AI grounded in verified sources | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/numo/) |
+| **SCAI** | Agentic RAG: chat with your PDFs and get page-level citations | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/scai/) |
+| **Haskh** | OCR for scanned documents, including Urdu Nastaliq, into editable files | [Read](https://muhammadwaqas1234.github.io/personal-portfolio/projects/haskh/) |
+
+---
+
+## Blog
+
+Build notes on the systems above, written answer-first for search and AI assistants:
+
+- [How I built an AI receptionist that handles calls and chat with one agent brain](https://muhammadwaqas1234.github.io/personal-portfolio/blog/ai-receptionist-one-agent-brain/)
+- [Agentic RAG explained: a chat-with-your-PDFs system that cites its sources](https://muhammadwaqas1234.github.io/personal-portfolio/blog/agentic-rag-chat-with-pdfs-citations/)
+- [Using MCP to build a social media AI that learns from its mistakes](https://muhammadwaqas1234.github.io/personal-portfolio/blog/mcp-social-media-ai-learns-from-mistakes/)
+
+---
+
+## Site features
+
+- **Quiet-luxury design:** dark background, gold primary, forest-green accents, Vikii logo tinted with CSS masks
+- **Compact panel sections:** About, Experience, Skills, Services, Projects, Certifications, Contact
+- **Animated project scenes:** each cover is a static image plus a live SVG/CSS motion layer (`src/components/CoverFx.jsx`), shared by the homepage and the case studies
+- **Project-themed 3D gutter animations** in pure CSS, hidden on narrow screens
+- **Static case-study pages** generated at build time: overview, challenge, features, step-flow diagram, stack, role, FAQ, product screens
+- **Search-ready:** unique titles and descriptions, canonical URLs, Open Graph/Twitter cards, JSON-LD (Person, ProfilePage, CreativeWork, FAQPage, BreadcrumbList), sitemap with images, `llms.txt`, AI crawlers allowed, favicons in Google's sizes
+- **Performance:** WebP images, no animation library, animations pause when off-screen or the tab is hidden
+- **Accessibility:** skip link, visible focus rings, readable contrast, `prefers-reduced-motion` support
+- **One data file:** all homepage text lives in `src/data/content.js`, case-study text in `src/data/case-studies.js`
+
+---
+
+## Tech stack
 
 | Layer | Technology |
 | :--- | :--- |
-| UI framework | React 18 |
-| Build tool | Vite 5 |
-| Animations | Framer Motion (scroll reveals), Typed.js (rotating roles) |
-| Styling | Plain CSS — single design-system stylesheet (`src/styles.css`) |
+| UI | React 18 |
+| Build | Vite 5, plus a post-build Node script for static pages |
+| Styling & motion | Plain CSS (panel design system, CSS 3D, keyframes), SVG |
+| Typing effect | Typed.js |
+| Static pages | `scripts/seo-pages.mjs` (React server rendering for cover motion, esbuild) |
 | Hosting & CI/CD | GitHub Pages via GitHub Actions |
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
 personal-portfolio/
-├── .github/workflows/deploy.yml   # CI/CD — builds & deploys to GitHub Pages on push
-├── index.html                     # Meta tags, OG/Twitter cards, JSON-LD
-├── vite.config.js                 # Vite config (base path for GitHub Pages)
+├── .github/workflows/deploy.yml     # Build & deploy to GitHub Pages on push to main
+├── index.html                       # Meta, Open Graph, JSON-LD, viewport scaling
+├── vite.config.js                   # Base path + dev server for the static pages
+├── scripts/
+│   └── seo-pages.mjs                # Generates case studies, blog, /about/, 404, llms.txt, sitemap
 ├── public/
-│   ├── images/                    # Photos, project images, certificates
+│   ├── images/                      # Photos, logo, icons, project covers, case-study images
+│   ├── google*.html                 # Search Console verification (do not remove)
 │   ├── robots.txt
-│   └── sitemap.xml
+│   └── site.webmanifest
 └── src/
-    ├── main.jsx                   # App entry point
-    ├── App.jsx                    # Page layout
-    ├── styles.css                 # Design system (theme, components, animations)
+    ├── App.jsx                      # Page layout
+    ├── usePauseOffscreen.js         # Pauses animations that aren't visible
+    ├── styles.css                   # Core design system
+    ├── styles/                      # Panel and backdrop styles
     ├── data/
-    │   └── content.js             # ★ ALL site content — edit this one file
+    │   ├── content.js               # ★ Homepage content
+    │   ├── case-studies.js          # ★ Case-study content and FAQs
+    │   └── articles.js              # ★ Blog articles
     └── components/
-        ├── Header.jsx             # Navigation
-        ├── Home.jsx               # Hero with typed roles
-        ├── Sections.jsx           # Stats, About, Skills, Projects, Certs, Contact
-        ├── Counter.jsx            # Animated count-up numbers
-        ├── Reveal.jsx             # Scroll-reveal wrapper
-        └── Scene3D.jsx            # Lightweight CSS backdrop (glow + grid)
+        ├── Header.jsx · Home.jsx · Footer.jsx
+        ├── CoverFx.jsx              # Animated motion layers for project covers
+        ├── SideBackdrop.jsx         # 3D gutter animations
+        ├── HeroBackdrop.jsx · Scene3D.jsx · Reveal.jsx
+        └── panels/                  # About, Experience, Skills, Services, Projects, Contact
 ```
 
 ---
 
-## Getting Started
+## Getting started
 
-**Prerequisites:** Node.js 18+ and npm.
+**Requirements:** Node.js 18+
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Muhammadwaqas1234/personal-portfolio.git
 cd personal-portfolio
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the dev server → http://localhost:5173
-npm run dev
+npm run dev        # http://localhost:5173/personal-portfolio/
 ```
 
-| Script | Description |
+| Command | What it does |
 | :--- | :--- |
-| `npm run dev` | Start the development server with hot reload |
-| `npm run build` | Production build → `dist/` |
+| `npm run dev` | Dev server with hot reload; also serves the generated case-study pages |
+| `npm run build` | Production build to `dist/`, then generates the static SEO pages |
 | `npm run preview` | Preview the production build locally |
-| `npm run deploy` | Manual deploy to GitHub Pages (`gh-pages`) |
 
 ---
 
-## Customizing Content
+## Editing content
 
-All text, projects, skills, stats, certifications, and links live in **[`src/data/content.js`](src/data/content.js)** — edit that one file to update the site; no component changes needed. Images go in `public/images/`.
+- **Homepage text, projects, skills, services, certificates:** `src/data/content.js`
+- **Case studies and FAQs:** `src/data/case-studies.js` (pages regenerate automatically in dev)
+- **Blog articles:** `src/data/articles.js`
+- **Images:** `public/images/` (project covers in `projects/`, case-study screens in `case/`)
 
 ---
 
 ## Deployment
 
-### GitHub Pages (automatic)
-
-Every push to `main` triggers the workflow in `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. One-time setup: **Settings → Pages → Source → GitHub Actions**.
-
-### Vercel / Netlify
-
-Import the repo with build command `npm run build` and output directory `dist`. If deploying at a **root domain** (not the `/personal-portfolio/` subpath), set `base: '/'` in `vite.config.js` and update the absolute URLs in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
-
----
-
-## SEO
-
-- Meta description, keywords, canonical URL, Open Graph and Twitter cards in `index.html`
-- JSON-LD `Person` structured data for Google rich results
-- `robots.txt` and `sitemap.xml` in `public/`
-- After deploying, submit the site to [Google Search Console](https://search.google.com/search-console) for faster indexing
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The site is served at `/personal-portfolio/`; for a custom domain, change `base` in `vite.config.js` to `'/'`.
 
 ---
 
 ## Contact
 
-- **Email:** [raiwaqasabid@gmail.com](mailto:raiwaqasabid@gmail.com)
-- **LinkedIn:** [linkedin.com/in/muhammad-waqas-111a68212](https://www.linkedin.com/in/muhammad-waqas-111a68212)
+- **Email:** raiwaqasabid@gmail.com
+- **LinkedIn:** [Muhammad Waqas](https://www.linkedin.com/in/muhammad-waqas-111a68212)
 - **GitHub:** [@Muhammadwaqas1234](https://github.com/Muhammadwaqas1234)
+- **Instagram:** [@rai_waqas_1](https://www.instagram.com/rai_waqas_1/)
 
 <div align="center">
-
 <br>
-
-*© 2026 Muhammad Waqas · AI Engineer · Agentic AI & RAG*
-
+<sub>© 2027 Muhammad Waqas · Applied AI Engineer</sub>
 </div>

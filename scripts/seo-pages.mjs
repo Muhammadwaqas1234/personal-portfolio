@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true })
 import { profile, projects } from '../src/data/content.js'
 import { caseStudies, siteFaqs } from '../src/data/case-studies.js'
+import { articles } from '../src/data/articles.js'
 import { build as esbuild } from 'esbuild'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -135,11 +136,19 @@ h3{font:600 1.05rem/1.35 Inter,system-ui,sans-serif;margin:0 0 8px}
 .plist strong{display:block;font:400 1.3rem/1.25 var(--serif);margin-top:8px}
 .portrait{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
 .portrait .cover img{aspect-ratio:1200/630}
+.prose ul,.prose ol{color:#d9cfc3;max-width:720px;margin:0 0 18px;padding-left:22px}.prose li{margin:0 0 10px}.prose li::marker{color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:24px 0 0}.meta i{color:var(--gold);margin-right:6px}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.alist a{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:#120f0b;color:var(--text);transition:border-color .25s}
+.alist a:hover{border-color:var(--gline);color:var(--text)}.alist img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.alist strong{display:block;font:400 clamp(1.3rem,2.4vw,1.75rem)/1.2 var(--serif);margin:10px 0 8px}.alist p{margin:0;color:var(--muted);font-size:.95rem}
+.alist small{font:500 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1.art{font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.08;max-width:980px}
 @media (max-width:1020px){.layout{grid-template-columns:1fr;gap:0;padding-top:56px}.toc,.nav{display:none}.flow{grid-template-columns:1fr;gap:26px}.flow li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:0}.flow li::before{top:56px;bottom:-26px;left:27px;right:auto;width:1px;height:auto;background:linear-gradient(var(--gold),#f0c38420)}.node{margin:0}.plist{grid-template-columns:1fr 1fr}.portrait{grid-template-columns:1fr;gap:36px}}
 @media (max-width:700px){body{font-size:16px}.container{padding:0 20px}.hdr .container{height:64px}.brand small{display:none}.btn{padding:10px 18px}.hero{padding:34px 0 24px}.crumb{margin-bottom:24px}
 .facts{grid-template-columns:1fr 1fr!important}.facts div,.facts div+div{padding:16px 14px 16px 0;border-left:0}.facts div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.facts div:nth-child(n+3){border-top:1px solid var(--line)}
 .cover,.shot{border-radius:16px}.cover img,.shot img{border-radius:15px}.grid,.role,.pn,.plist{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:6px}section{padding-bottom:64px}
-.pc,.pc.next{grid-template-columns:110px 1fr;text-align:left}.pc img{width:110px}.pc.next img{order:0}.cta{padding:44px 24px;border-radius:20px}}
+.alist a{grid-template-columns:1fr;gap:14px}.pc,.pc.next{grid-template-columns:110px 1fr;text-align:left}.pc img{width:110px}.pc.next img{order:0}.cta{padding:44px 24px;border-radius:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 `
 
@@ -148,7 +157,7 @@ const TOC_JS = `<script>(()=>{const l=[...document.querySelectorAll('.toc a')];i
 const header = `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="container">
 <a class="brand" href="${BASE}" aria-label="Muhammad Waqas, home"><span class="logo" aria-hidden="true"></span><small>Applied AI Engineer</small></a>
-<nav class="nav" aria-label="Main"><a href="${BASE}#about">About</a><a href="${BASE}#services">Services</a><a href="${BASE}#experience">Experience</a><a href="${BASE}#projects">Projects</a><a href="${BASE}about/">FAQ</a></nav>
+<nav class="nav" aria-label="Main"><a href="${BASE}#about">About</a><a href="${BASE}#services">Services</a><a href="${BASE}#experience">Experience</a><a href="${BASE}#projects">Projects</a><a href="${BASE}about/">FAQ</a><a href="${BASE}blog/">Blog</a></nav>
 <a class="btn" href="${BASE}#contact">Hire me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div></header>`
 
@@ -213,6 +222,14 @@ const person = { '@type': 'Person', '@id': SITE + '#person', name: profile.name,
 const eyebrow = (n, label) => `<p class="eyebrow">${pad(n)} · ${label}</p>`
 const plist = () => `<ul class="plist">${projects.map((o) => `<li><a href="${BASE}projects/${o.slug}/"><img src="${rel(o.image)}" alt="" width="400" height="250" loading="lazy" decoding="async" /><div><small>${esc(o.badge)}</small><strong>${esc(o.title)}</strong></div></a></li>`).join('')}</ul>`
 
+const artUrl = (a) => `${SITE}blog/${a.slug}/`
+const artImg = (a) => caseImg(a.related[0], 'flow') || caseImg(a.related[0], 'ui') || 'images/og-image.jpg'
+const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const alist = (list) => `<ul class="alist">${list.map((a) => `<li><a href="${BASE}blog/${a.slug}/"><img src="${BASE}${artImg(a)}" alt="" width="400" height="250" loading="lazy" decoding="async" /><div><small>${esc(a.tags[0])} · ${esc(a.readingTime)}</small><strong>${esc(a.title)}</strong><p>${esc(a.description)}</p></div></a></li>`).join('')}</ul>`
+const paras = (l = []) => l.map((x) => `<p>${esc(x)}</p>`).join('')
+const ul = (l) => l ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
+const publisher = { '@type': 'Person', '@id': SITE + '#person', name: profile.name, url: SITE }
+
 projects.forEach((p, i) => {
   const url = `${SITE}projects/${p.slug}/`
   const image = abs(p.image)
@@ -236,6 +253,8 @@ projects.forEach((p, i) => {
 
   const secs = [['overview', 'Overview'], cs.challenge && ['challenge', 'The challenge'], cs.features && ['built', 'What I built'], cs.flow && ['how', 'How it works'],
     ['stack', 'Tech stack'], ['role', 'My role'], (cs.faqs || []).length && ['faq', 'FAQ']].filter(Boolean)
+  const notes = articles.filter((a) => a.related.includes(p.slug))
+  if (notes.length) secs.push(['notes', 'Build notes'])
   const n = Object.fromEntries(secs.map(([id], k) => [id, k + 1]))
   const stack = cs.stack || p.tags.map((t) => [t, 'fa-solid fa-microchip'])
   const pcard = (o, dir) => `<a class="pc ${dir}" href="${BASE}projects/${o.slug}/"><img src="${rel(o.image)}" alt="" width="150" height="94" loading="lazy" decoding="async" /><div><small>${dir === 'prev' ? '← Previous' : 'Next →'}</small><strong>${esc(o.title.split(' — ')[0])}</strong><span>${esc(o.title.split(' — ')[1] || o.badge)}</span></div></a>`
@@ -284,6 +303,8 @@ ${cs.decisions ? `<div class="notes">${cs.decisions.map(([t, d]) => `<div class=
 ${(cs.faqs || []).length ? `<section id="faq" class="faq" aria-labelledby="h-faq">${eyebrow(n.faq, 'FAQ')}
 <h2 id="h-faq">Common questions</h2>
 ${cs.faqs.map(([q, a], k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
+${notes.length ? `<section id="notes" aria-labelledby="h-notes">${eyebrow(n.notes, 'Build notes')}
+<h2 id="h-notes">Read the build notes</h2>${alist(notes)}</section>` : ''}
 </article>
 </div>
 <nav class="pn" aria-label="More projects">${pcard(prev, 'prev')}${pcard(next, 'next')}</nav>
@@ -339,10 +360,83 @@ writeFileSync(new URL('case-fx.css', OUT), readFileSync(new URL('../src/styles/p
 <section class="faq" aria-labelledby="h-faq"><p class="eyebrow">02 · FAQ</p><h2 id="h-faq">Quick answers</h2>
 ${siteFaqs.map(([q, a], k) => `<details${k < 2 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section aria-labelledby="h-proj"><p class="eyebrow">03 · Case studies</p><h2 id="h-proj">Systems I have built</h2>${plist()}</section>
+<section aria-labelledby="h-blog"><p class="eyebrow">04 · Writing</p><h2 id="h-blog">Build notes from the blog</h2>${alist(articles)}</section>
 ${ctaBand('Have a workflow you want to automate?', 'I take on AI automation, AI agent, voice agent and RAG projects, working remotely with clients.')}
 </div></main>`
   mkdirSync(new URL('about/', OUT), { recursive: true })
   writeFileSync(new URL('about/index.html', OUT), shell({ title: `About Muhammad Waqas, Applied AI Engineer (Rai Vikii)`, desc: 'Muhammad Waqas is an Applied AI Engineer in Islamabad building multi-agent AI automation, AI agents, voice agents and agentic RAG. FAQ, skills and projects.', url, image: SITE + 'images/og-image.jpg', jsonld, body, ogType: 'profile' }))
+}
+
+// Blog: index + one page per article
+{
+  const url = `${SITE}blog/`
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Blog', '@id': url + '#blog', name: `${profile.name} · Build notes`, description: 'Articles on how I build voice agents, agentic RAG and MCP automation.', url, author: person, publisher,
+      blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: artUrl(a), datePublished: a.date, image: SITE + artImg(a) })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: url } ] } ] }
+  const body = `<main id="main"><div class="container">
+<header class="hero">
+<ol class="crumb" aria-label="Breadcrumb"><li><a href="${BASE}">Home</a></li><li aria-current="page">Blog</li></ol>
+<span class="pill"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Build notes</span>
+<h1>The blog<em>.</em></h1>
+<p class="lede">How I build production AI systems: voice agents, agentic RAG and MCP automation. Written from the systems I have shipped at Techclomate.</p>
+</header>
+<section aria-labelledby="h-list"><h2 id="h-list" class="vh">Articles</h2>${alist(articles)}</section>
+${ctaBand('Want a system like these built for you?', 'I build production multi-agent automation, voice agents and RAG. Tell me what you want to automate.')}
+</div></main>`
+  mkdirSync(new URL('blog/', OUT), { recursive: true })
+  writeFileSync(new URL('blog/index.html', OUT), shell({ title: `Blog: AI agents, RAG and MCP build notes | ${profile.name}`, desc: 'Build notes by Muhammad Waqas, Applied AI Engineer: how to build AI receptionists, agentic RAG with citations and MCP automation.', url, image: SITE + artImg(articles[0]), jsonld, body, ogType: 'website' }))
+
+  articles.forEach((a, i) => {
+    const url = artUrl(a)
+    const imgs = [...new Set(a.related.flatMap((s) => ['flow', 'ui'].map((k) => caseImg(s, k))).filter(Boolean))]
+    const image = SITE + artImg(a)
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BlogPosting', '@id': url + '#article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date,
+        author: person, publisher, image: imgs.length ? imgs.map((x) => SITE + x) : image, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        keywords: a.tags.join(', '), inLanguage: 'en', isPartOf: { '@id': SITE + 'blog/#blog' },
+        about: a.related.map((s) => ({ '@type': 'CreativeWork', '@id': `${SITE}projects/${s}/#project` })) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + 'blog/' },
+        { '@type': 'ListItem', position: 3, name: a.title, item: url } ] },
+      { '@type': 'FAQPage', mainEntity: a.faqs.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) } ] }
+    const secs = [...a.sections.map((s) => [s.id, s.h]), ['related', 'Related case studies'], ['faq', 'FAQ']]
+    const relProjects = a.related.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
+    const others = articles.filter((x) => x !== a)
+    const body = `<main id="main"><div class="container">
+<header class="hero">
+<ol class="crumb" aria-label="Breadcrumb"><li><a href="${BASE}">Home</a></li><li><a href="${BASE}blog/">Blog</a></li><li aria-current="page">${esc(a.tags[0])}</li></ol>
+<span class="pill"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>${esc(a.tags[0])}</span>
+<h1 class="art">${esc(a.title)}</h1>
+<p class="lede">${esc(a.description)}</p>
+<p class="meta"><span><i class="fa-solid fa-user" aria-hidden="true"></i><a href="${BASE}about/">${esc(profile.name)}</a></span><span><i class="fa-regular fa-calendar" aria-hidden="true"></i><time datetime="${a.date}">${fmtDate(a.date)}</time></span><span><i class="fa-regular fa-clock" aria-hidden="true"></i>${esc(a.readingTime)}</span></p>
+</header>
+<div class="layout" style="padding-top:40px">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${secs.map(([id, label], k) => `<li><a href="#${id}"><span>${pad(k + 1)}</span>${esc(label.replace(/\?$/, ''))}</a></li>`).join('')}</ol></nav>
+<article>
+<p class="answer">${esc(a.answer)}</p>
+${a.sections.map((s, k) => `<section id="${s.id}" aria-labelledby="h-${s.id}">${eyebrow(k + 1, esc(a.tags[0]))}
+<h2 id="h-${s.id}">${esc(s.h)}</h2>
+<div class="prose">${(s.listFirst ? [ul(s.list), paras(s.p)] : [paras(s.p), ul(s.list)]).join('')}</div>
+${s.img ? figure(caseImg(s.img[0], s.img[1]), s.img[2], s.img[2]) : ''}</section>`).join('\n')}
+<section id="related" aria-labelledby="h-related">${eyebrow(a.sections.length + 1, 'Case studies')}
+<h2 id="h-related">See the system this is based on</h2>
+<ul class="plist">${relProjects.map((o) => `<li><a href="${BASE}projects/${o.slug}/"><img src="${rel(o.image)}" alt="" width="400" height="250" loading="lazy" decoding="async" /><div><small>${esc(o.badge)}</small><strong>${esc(o.title)}</strong></div></a></li>`).join('')}</ul></section>
+<section id="faq" class="faq" aria-labelledby="h-faq">${eyebrow(a.sections.length + 2, 'FAQ')}
+<h2 id="h-faq">Common questions</h2>
+${a.faqs.map(([q, x], k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join('')}</section>
+<section aria-labelledby="h-more"><p class="eyebrow">Keep reading</p><h2 id="h-more">More build notes</h2>${alist(others)}</section>
+</article>
+</div>
+${ctaBand('Need a system like this for your business?', 'I build production multi-agent automation, voice agents and RAG. Tell me what you want to automate and I will tell you how I would build it.')}
+</div></main>
+${TOC_JS}`
+    mkdirSync(new URL(`blog/${a.slug}/`, OUT), { recursive: true })
+    writeFileSync(new URL(`blog/${a.slug}/index.html`, OUT), shell({ title: `${a.title} | ${profile.name}`, desc: a.description, url, image, jsonld: ld, body }))
+  })
 }
 
 // llms.txt — curated plain-text summary for AI assistants (GEO)
@@ -358,6 +452,10 @@ ${siteFaqs.map(([q, a]) => `- ${q} ${a}`).join('\n')}
 - [About & FAQ](${SITE}about/)
 ${projects.map((p) => `- [${p.title}](${SITE}projects/${p.slug}/): ${(caseStudies[p.slug] || {}).answer || p.desc}`).join('\n')}
 
+## Blog
+- [Blog index](${SITE}blog/)
+${articles.map((a) => `- [${a.title}](${artUrl(a)}): ${a.answer}`).join('\n')}
+
 ## Contact
 - Email: ${profile.email}
 - GitHub: ${profile.github}
@@ -366,7 +464,9 @@ ${projects.map((p) => `- [${p.title}](${SITE}projects/${p.slug}/): ${(caseStudie
 
 // Sitemap
 const urls = [{ loc: SITE, pri: '1.0' }, { loc: SITE + 'about/', pri: '0.9' }, ...projects.map((p) => ({ loc: `${SITE}projects/${p.slug}/`, pri: '0.8',
-  imgs: [abs(p.image), ...['ui', 'flow'].map((k) => caseImg(p.slug, k)).filter(Boolean).map((x) => SITE + x)] }))]
+  imgs: [abs(p.image), ...['ui', 'flow'].map((k) => caseImg(p.slug, k)).filter(Boolean).map((x) => SITE + x)] })),
+  { loc: SITE + 'blog/', pri: '0.8' },
+  ...articles.map((a) => ({ loc: artUrl(a), pri: '0.7', imgs: [...new Set(a.sections.filter((s) => s.img).map((s) => caseImg(s.img[0], s.img[1])).filter(Boolean))].map((x) => SITE + x) }))]
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map((u) => `  <url>
@@ -377,4 +477,4 @@ ${urls.map((u) => `  <url>
   </url>`).join('\n')}
 </urlset>
 `)
-console.log(`SEO: ${projects.length} project pages, about/, llms.txt, 404.html, sitemap.xml (${urls.length} URLs)`)
+console.log(`SEO: ${projects.length} project pages, ${articles.length} articles + blog/, about/, llms.txt, 404.html, sitemap.xml (${urls.length} URLs)`)
